@@ -1,0 +1,15 @@
+{
+  "name": "omni",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev -w @omni/server",
+    "dev:mobile": "npm run start -w @omni/mobile",
+    "test": "npm run test -w @omni/shared && npm run test -w @omni/server",
+    "typecheck": "npm run typecheck -w @omni/shared && npm run typecheck -w @omni/server && npm run typecheck -w @omni/mobile"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "expo": {
+    "name": "OMNI",
+    "slug": "omni",
+    "scheme": "omni",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#121211",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#121211"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.omni.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "OMNI uses the camera for video calls and to take photos you choose to share.",
+        "NSMicrophoneUsageDescription": "OMNI uses the microphone for voice channels and calls.",
+        "NSPhotoLibraryUsageDescription": "OMNI opens your photo library when you choose a picture or video to share.",
+        "UIBackgroundModes": ["audio", "voip"]
+      }
+    },
+    "android": {
+      "package": "app.omni.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#121211",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-secure-store",
+      "expo-font",
+      "expo-video",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 120,
+          "backgroundColor": "#FAF9F6",
+          "dark": { "image": "./assets/splash-icon.png", "backgroundColor": "#121211" }
+        }
+      ],
+      "expo-localization",
+      "expo-web-browser",
+      "expo-audio",
+      [
+        "expo-notifications",
+        { "icon": "./assets/notification-icon.png", "color": "#F2A93B" }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "OMNI opens your photo library when you choose a picture or video to share.",
+          "cameraPermission": "OMNI uses the camera when you choose to take a photo to share."
+        }
+      ],
+      ["@livekit/react-native-expo-plugin", { "android": { "audioType": "communication" } }],
+      "@config-plugins/react-native-webrtc"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "apiUrl": null
+    }
+  }
+}

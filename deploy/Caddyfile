@@ -1,0 +1,9 @@
+# Used by `docker compose --profile tls up`. Caddy obtains and renews certificates automatically.
+{$API_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy server:4000
+}
+
+{$LIVEKIT_DOMAIN} {
+	reverse_proxy livekit:7880
+}
