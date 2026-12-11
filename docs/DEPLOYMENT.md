@@ -10,7 +10,8 @@ On a Linux machine with Docker:
 
 ```sh
 cp .env.example .env
-# Fill in POSTGRES_PASSWORD, JWT_SECRET, MEDIA_SECRET, LIVEKIT_API_SECRET (openssl rand -base64 48)
+# Fill in POSTGRES_PASSWORD, JWT_SECRET, MEDIA_SECRET, LIVEKIT_API_SECRET (openssl rand -hex 32 for each;
+# use hex, since / and + in a base64 password break the database URL)
 docker compose up -d
 curl http://localhost:4000/health        # {"ok":true,...,"voice":true}
 ```
@@ -83,7 +84,7 @@ Nothing below is needed for text messaging to work. Each missing item turns off 
 
 | Credential | Needed for | Where it comes from | Without it |
 |---|---|---|---|
-| `JWT_SECRET`, `MEDIA_SECRET` | Signing sign-in tokens and media links | Generate locally (`openssl rand -base64 48`) | The server refuses to start in production |
+| `JWT_SECRET`, `MEDIA_SECRET` | Signing sign-in tokens and media links | Generate locally (`openssl rand -hex 32`) | The server refuses to start in production |
 | `POSTGRES_PASSWORD` | Database | Generate locally | Required |
 | `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` | Voice and video | Generate locally; the same pair goes to LiveKit and the API | Voice channels and calls show "not set up on this server" |
 | `SMTP_URL`, `MAIL_FROM` | Email verification, password reset, alerts when a password or email address changes | Any SMTP provider, or your own mail server | Emails are written to the server log only, so password reset by email doesn't reach anyone |

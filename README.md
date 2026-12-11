@@ -27,6 +27,10 @@ docs/            Architecture, design, and deployment (including running costs)
 
 ## Running it locally
 
+To try OMNI on your phone with the server on your own computer, follow [docs/PHONE-SETUP.md](docs/PHONE-SETUP.md): a setup script writes the settings, and Docker runs everything else.
+
+For development:
+
 Requirements: Node 22, PostgreSQL 16. LiveKit is optional and only needed for voice and video.
 
 ```sh
@@ -68,4 +72,5 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for what an operator has to supply,
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Design](docs/DESIGN.md)
+- [Try it on your phone](docs/PHONE-SETUP.md)
 - [Deployment and running costs](docs/DEPLOYMENT.md)

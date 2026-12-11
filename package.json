@@ -7,6 +7,7 @@
     "packages/*"
   ],
   "scripts": {
+    "setup:local": "node scripts/setup-local.mjs",
     "dev:server": "npm run dev -w @omni/server",
     "dev:mobile": "npm run start -w @omni/mobile",
     "test": "npm run test -w @omni/shared && npm run test -w @omni/server",
